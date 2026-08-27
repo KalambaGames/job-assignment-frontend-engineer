@@ -5,9 +5,12 @@
 !@types
 !src
 !public
+!index.html
+!vite.config.ts
+!playwright.config.ts
 
-!.env
+!.env.example
 !nginx.conf
 !package.json
-!package-lock.json
+!yarn.lock
 !tsconfig.json

@@ -1,4 +1,4 @@
-export default function Logout() {
+export function Logout() {
   return (
     <>
       <nav className="navbar navbar-light">
@@ -53,3 +53,5 @@ export default function Logout() {
     </>
   );
 }
+
+export default Logout;

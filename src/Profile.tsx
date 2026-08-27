@@ -1,4 +1,4 @@
-export default function Profile() {
+export function Profile() {
   return (
     <>
       <nav className="navbar navbar-light">
@@ -143,3 +143,5 @@ export default function Profile() {
     </>
   );
 }
+
+export default Profile;

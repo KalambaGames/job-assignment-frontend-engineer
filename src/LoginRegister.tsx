@@ -1,4 +1,4 @@
-export default function LoginRegister() {
+export function LoginRegister() {
   return (
     <>
       <nav className="navbar navbar-light">
@@ -83,3 +83,5 @@ export default function LoginRegister() {
     </>
   );
 }
+
+export default LoginRegister;

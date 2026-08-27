@@ -1,4 +1,4 @@
-export default function Article() {
+export function Article() {
   return (
     <>
       <nav className="navbar navbar-light">
@@ -167,3 +167,5 @@ export default function Article() {
     </>
   );
 }
+
+export default Article;

@@ -1,31 +1,27 @@
-import React from "react";
-import { HashRouter as Router, Switch, Route } from "react-router-dom";
+import { lazy, Suspense } from "react";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
 
-import Article from "./Article";
-import ArticleList from "./ArticleList";
-import Editor from "./Editor";
-import LoginRegister from "./LoginRegister";
-import Logout from "./Logout";
-import Profile from "./Profile";
-import Settings from "./Settings";
+import { NotFoundPage } from "./NotFoundPage";
 
-function App() {
+const ArticleList = lazy(() => import("./ArticleList").then(({ ArticleList }) => ({ default: ArticleList })));
+const Article = lazy(() => import("./Article").then(({ Article }) => ({ default: Article })));
+const Profile = lazy(() => import("./Profile").then(({ Profile }) => ({ default: Profile })));
+const LoginRegister = lazy(() => import("./LoginRegister").then(({ LoginRegister }) => ({ default: LoginRegister })));
+const Logout = lazy(() => import("./Logout").then(({ Logout }) => ({ default: Logout })));
+
+export function App() {
   return (
-    <Router>
-      <Switch>
-        <Route path="/editor" exact component={Editor} />
-        <Route path="/editor/:slug" exact component={Editor} />
-        <Route path="/login" exact component={LoginRegister} />
-        <Route path="/logout" exact component={Logout} />
-        <Route path="/profile/:username" exact component={Profile} />
-        <Route path="/profile/:username/favorites" exact component={Profile} />
-        <Route path="/register" exact component={LoginRegister} />
-        <Route path="/settings" exact component={Settings} />
-        <Route path="/:slug" exact component={Article} />
-        <Route path="/" component={ArticleList} />
-      </Switch>
-    </Router>
+    <BrowserRouter>
+      <Suspense fallback={<p>Loading page…</p>}>
+        <Routes>
+          <Route path="/" element={<ArticleList />} />
+          <Route path="/articles/:slug" element={<Article />} />
+          <Route path="/profile/:username" element={<Profile />} />
+          <Route path="/login" element={<LoginRegister />} />
+          <Route path="/logout" element={<Logout />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
+      </Suspense>
+    </BrowserRouter>
   );
 }
-
-export default App;
